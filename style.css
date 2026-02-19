@@ -1,0 +1,184 @@
+:root {
+    --primary-pink: #ffafcc;
+    --secondary-pink: #ffc8dd;
+    --accent-purple: #bde0fe;
+    --white: #ffffff;
+    --text-color: #5b5b5b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--secondary-pink);
+    font-family: 'Mali', cursive;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    /* Slightly more opaque for readability */
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    /* Slightly wider */
+    width: 95%;
+    transition: all 0.5s ease;
+    z-index: 10;
+    position: relative;
+    overflow: hidden;
+    /* Ensure nothing escapes the frame */
+}
+
+#image-container {
+    margin-bottom: 1.5rem;
+}
+
+#image-container img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 20px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    color: #ff4d6d;
+    padding: 0 10px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    min-height: 150px;
+    /* Play area height */
+    margin-top: 1rem;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s, left 0.3s ease, top 0.3s ease;
+    font-family: 'Itim', cursive;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    position: absolute;
+    /* Relative to .btn-group */
+}
+
+#yes-btn {
+    background-color: #ff4d6d;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+    z-index: 25;
+}
+
+#yes-btn:hover {
+    transform: scale(1.1);
+    background-color: #ff758f;
+}
+
+#no-btn {
+    background-color: #a2d2ff;
+    box-shadow: 0 4px 15px rgba(162, 210, 255, 0.3);
+    z-index: 20;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1rem;
+        width: 92%;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    #image-container img {
+        max-width: 180px;
+    }
+
+    .btn {
+        padding: 10px 22px;
+        font-size: 0.95rem;
+    }
+
+    .btn-group {
+        gap: 12px;
+        min-height: 50px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 350px) {
+    h1 {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Success state styles */
+.success-msg {
+    font-size: 1.5rem;
+    color: #ff4d6d;
+    animation: pop 0.5s ease-out;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Floating animation for the gif */
+#gif-content {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
